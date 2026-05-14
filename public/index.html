@@ -41,6 +41,9 @@
         <a href="#" class="nav-item" data-tab="history">
           <span class="nav-icon">&#9776;</span> <span>History</span>
         </a>
+        <a href="#" class="nav-item" data-tab="docs">
+          <span class="nav-icon">&#128218;</span> <span>Documentation</span>
+        </a>
       </nav>
       <div class="sidebar-footer">
         <div class="auto-refresh">
@@ -417,6 +420,226 @@
           <div class="history-list" id="historyList">
             <div class="loading">Loading...</div>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== DOCUMENTATION TAB ==================== -->
+      <section class="tab-content" id="tab-docs">
+        <div class="docs-container">
+          <!-- Header -->
+          <div class="card" style="margin-bottom:24px;padding:32px;">
+            <h2 style="font-size:24px;margin-bottom:8px;">Network Monitoring System</h2>
+            <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">
+              Sistem monitoring jaringan lengkap dengan 4 modul utama: SDN Routing, AI Traffic Analysis, Hybrid Cloud Lab, dan IoT Network Integration. Dibangun menggunakan Node.js tanpa dependensi eksternal.
+            </p>
+          </div>
+
+          <!-- SDN Routing -->
+          <div class="card doc-card">
+            <div class="card-header" style="background:rgba(79,140,255,0.05);border-left:4px solid var(--accent-blue);">
+              <h3>&#9733; SDN Routing (Software Defined Networking)</h3>
+            </div>
+            <div class="doc-content">
+              <div class="doc-section">
+                <h4>Kegunaan</h4>
+                <ul>
+                  <li><strong>Mengelola jaringan secara terpusat</strong> - Tidak perlu konfigurasi manual per switch, semua dikontrol dari satu dashboard</li>
+                  <li><strong>Melihat topologi jaringan</strong> - Visualisasi bagaimana switch-switch saling terhubung (Core, Distribution, Access)</li>
+                  <li><strong>Monitor traffic flow</strong> - Lihat data mengalir dari mana ke mana (source/destination IP, protocol, action)</li>
+                  <li><strong>Atur routing policy</strong> - Set aturan Load Balancing, blokir port (Firewall), prioritas QoS, VLAN routing</li>
+                  <li><strong>Deteksi bottleneck</strong> - Lihat link mana yang utilization-nya tinggi dan perlu di-upgrade</li>
+                </ul>
+              </div>
+              <div class="doc-section">
+                <h4>Komponen</h4>
+                <div class="doc-grid">
+                  <div class="doc-item"><span class="doc-badge blue">Switches</span> 7 switch (Core, Distribution, Access) dengan port, flow, throughput stats</div>
+                  <div class="doc-item"><span class="doc-badge blue">Links</span> 8 koneksi antar switch dengan bandwidth & utilization monitoring</div>
+                  <div class="doc-item"><span class="doc-badge blue">Flow Table</span> Real-time flow entries (TCP, UDP, HTTP, DNS) dengan actions (FORWARD, DROP, REDIRECT)</div>
+                  <div class="doc-item"><span class="doc-badge blue">Policies</span> Routing policies yang bisa ditambah/dihapus/toggle</div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>Use Case</h4>
+                <p>Kampus, perusahaan, atau data center dengan banyak network switch yang ingin di-manage dari satu tempat tanpa konfigurasi manual per device.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Traffic -->
+          <div class="card doc-card">
+            <div class="card-header" style="background:rgba(251,191,36,0.05);border-left:4px solid var(--accent-yellow);">
+              <h3>&#9883; AI Traffic Analysis</h3>
+            </div>
+            <div class="doc-content">
+              <div class="doc-section">
+                <h4>Kegunaan</h4>
+                <ul>
+                  <li><strong>Deteksi serangan otomatis</strong> - AI mendeteksi pola DDoS, traffic spike, anomali tanpa perlu monitoring manual 24/7</li>
+                  <li><strong>Prediksi beban jaringan</strong> - Forecast traffic ke depan untuk antisipasi scale-up</li>
+                  <li><strong>Klasifikasi traffic</strong> - Bedakan traffic Normal, Suspicious, Malicious, dan Unknown</li>
+                  <li><strong>Analisis protocol</strong> - Distribusi traffic per protocol (HTTP, HTTPS, DNS, SSH, MQTT, dll)</li>
+                  <li><strong>Alert real-time</strong> - Notifikasi otomatis saat anomali terdeteksi dengan confidence score</li>
+                </ul>
+              </div>
+              <div class="doc-section">
+                <h4>Komponen</h4>
+                <div class="doc-grid">
+                  <div class="doc-item"><span class="doc-badge yellow">AI Model</span> NetFlow-AI v2.1 - accuracy 94.7%, menggunakan Statistical Anomaly, Pattern Recognition, Behavioral Analysis, DPI</div>
+                  <div class="doc-item"><span class="doc-badge yellow">Traffic Chart</span> Real-time packets/second visualization dengan color coding (normal/warning/critical)</div>
+                  <div class="doc-item"><span class="doc-badge yellow">Anomaly Detection</span> Deteksi traffic spike, high latency, DDoS attempt dengan severity levels</div>
+                  <div class="doc-item"><span class="doc-badge yellow">Predictions</span> Prediksi traffic 3 menit ke depan dengan confidence level dan risk assessment</div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>Use Case</h4>
+                <p>ISP, Security Operations Center (SOC), atau data center yang butuh intrusion detection dan traffic analysis otomatis tanpa tools mahal.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hybrid Cloud -->
+          <div class="card doc-card">
+            <div class="card-header" style="background:rgba(167,139,250,0.05);border-left:4px solid var(--accent-purple);">
+              <h3>&#9729; Hybrid Cloud Lab</h3>
+            </div>
+            <div class="doc-content">
+              <div class="doc-section">
+                <h4>Kegunaan</h4>
+                <ul>
+                  <li><strong>Monitor multi-cloud sekaligus</strong> - Lihat status AWS, Azure, GCP, dan On-Premise dari satu dashboard</li>
+                  <li><strong>Track resource usage</strong> - CPU, Memory, Storage tiap environment secara real-time</li>
+                  <li><strong>Monitor konektivitas antar cloud</strong> - Latency dan packet loss VPN/ExpressRoute/Peering</li>
+                  <li><strong>Cost management</strong> - Track biaya bulanan per provider, hindari overspending</li>
+                  <li><strong>Service management</strong> - Lihat service mana yang running/degraded, scale replicas</li>
+                </ul>
+              </div>
+              <div class="doc-section">
+                <h4>Komponen</h4>
+                <div class="doc-grid">
+                  <div class="doc-item"><span class="doc-badge purple">Environments</span> 4 environment (On-Premise DC, AWS Production, Azure Staging, GCP Analytics)</div>
+                  <div class="doc-item"><span class="doc-badge purple">Services</span> 10 microservices (API Gateway, Auth, Database, ML Pipeline, CDN, dll)</div>
+                  <div class="doc-item"><span class="doc-badge purple">Connections</span> Inter-cloud links via VPN IPSec, ExpressRoute, Peering</div>
+                  <div class="doc-item"><span class="doc-badge purple">Cost Tracking</span> Monthly cost per provider dengan forecast</div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>Use Case</h4>
+                <p>Perusahaan dengan multi-cloud strategy yang butuh single pane of glass untuk monitoring semua environment dan optimasi biaya.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- IoT -->
+          <div class="card doc-card">
+            <div class="card-header" style="background:rgba(52,211,153,0.05);border-left:4px solid var(--accent-green);">
+              <h3>&#9881; IoT + Network Integration</h3>
+            </div>
+            <div class="doc-content">
+              <div class="doc-section">
+                <h4>Kegunaan</h4>
+                <ul>
+                  <li><strong>Monitor perangkat IoT</strong> - Sensor suhu, kelembaban, air quality, motion detector, power meter, dll</li>
+                  <li><strong>Pantau gateway status</strong> - Tahu gateway mana yang online/offline/degraded</li>
+                  <li><strong>Telemetry real-time</strong> - Lihat data sensor secara live dengan timestamp</li>
+                  <li><strong>Battery management</strong> - Alert saat baterai sensor rendah, hindari downtime</li>
+                  <li><strong>Kontrol actuator</strong> - Nyala/matikan lampu, buka/tutup valve dari dashboard</li>
+                  <li><strong>Signal monitoring</strong> - Tahu perangkat mana yang sinyal-nya lemah dan perlu dipindah</li>
+                </ul>
+              </div>
+              <div class="doc-section">
+                <h4>Komponen</h4>
+                <div class="doc-grid">
+                  <div class="doc-item"><span class="doc-badge green">Gateways</span> 4 IoT gateway (MQTT, CoAP, Modbus/TCP) di berbagai lokasi</div>
+                  <div class="doc-item"><span class="doc-badge green">Devices</span> 15 perangkat (sensor suhu, humidity, motion, air quality, power meter, smart lock, valve, dll)</div>
+                  <div class="doc-item"><span class="doc-badge green">Telemetry</span> Real-time data stream dari semua sensor aktif</div>
+                  <div class="doc-item"><span class="doc-badge green">Alerts</span> Alert otomatis untuk low battery, device disconnected, signal lemah</div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>Use Case</h4>
+                <p>Smart building, smart factory, pertanian IoT, atau smart city yang butuh pantau ratusan sensor dan actuator sekaligus.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- API Reference -->
+          <div class="card doc-card">
+            <div class="card-header" style="background:rgba(34,211,238,0.05);border-left:4px solid var(--accent-cyan);">
+              <h3>&#9906; API Reference</h3>
+            </div>
+            <div class="doc-content">
+              <div class="doc-section">
+                <h4>Network Monitoring</h4>
+                <div class="api-table">
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/status</code><span class="api-desc">Jalankan monitoring check</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/hosts</code><span class="api-desc">Daftar host yang dimonitor</span></div>
+                  <div class="api-row"><span class="api-method post">POST</span><code>/api/hosts</code><span class="api-desc">Tambah host baru</span></div>
+                  <div class="api-row"><span class="api-method del">DEL</span><code>/api/hosts/:host</code><span class="api-desc">Hapus host</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/system</code><span class="api-desc">Info sistem</span></div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>SDN Routing</h4>
+                <div class="api-table">
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/sdn/topology</code><span class="api-desc">Topologi jaringan</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/sdn/flows</code><span class="api-desc">Flow table</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/sdn/policies</code><span class="api-desc">Routing policies</span></div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>AI Traffic</h4>
+                <div class="api-table">
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/ai/dashboard</code><span class="api-desc">AI dashboard summary</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/ai/traffic</code><span class="api-desc">Traffic data</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/ai/anomalies</code><span class="api-desc">Detected anomalies</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/ai/predictions</code><span class="api-desc">Traffic predictions</span></div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>Hybrid Cloud</h4>
+                <div class="api-table">
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/cloud/dashboard</code><span class="api-desc">Cloud dashboard</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/cloud/environments</code><span class="api-desc">Cloud environments</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/cloud/services</code><span class="api-desc">Cloud services</span></div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>IoT Network</h4>
+                <div class="api-table">
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/iot/dashboard</code><span class="api-desc">IoT dashboard</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/iot/devices</code><span class="api-desc">Semua perangkat</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/iot/gateways</code><span class="api-desc">IoT gateways</span></div>
+                  <div class="api-row"><span class="api-method get">GET</span><code>/api/iot/telemetry</code><span class="api-desc">Telemetry data</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech Stack -->
+          <div class="card doc-card">
+            <div class="card-header" style="background:rgba(251,146,60,0.05);border-left:4px solid var(--accent-orange);">
+              <h3>&#9878; Teknologi</h3>
+            </div>
+            <div class="doc-content">
+              <div class="doc-section">
+                <div class="doc-grid">
+                  <div class="doc-item"><span class="doc-badge orange">Backend</span> Node.js (built-in modules: http, net, os, child_process, fs, path)</div>
+                  <div class="doc-item"><span class="doc-badge orange">Frontend</span> Vanilla HTML5, CSS3, JavaScript (ES6+) - tanpa framework</div>
+                  <div class="doc-item"><span class="doc-badge orange">Dependencies</span> Zero external dependencies - langsung jalankan dengan Node.js</div>
+                  <div class="doc-item"><span class="doc-badge orange">Design</span> Dark theme, responsive, single-page application</div>
+                </div>
+              </div>
+              <div class="doc-section">
+                <h4>Cara Menjalankan</h4>
+                <div class="code-block">
+                  <code>node server.js</code>
+                  <br><code># Buka http://localhost:3000</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 

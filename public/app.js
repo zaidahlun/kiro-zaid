@@ -68,7 +68,7 @@ function switchTab(tab) {
   const titles = {
     dashboard: 'Dashboard', sdn: 'SDN Routing', ai: 'AI Traffic Analysis',
     cloud: 'Hybrid Cloud Lab', iot: 'IoT + Network', hosts: 'Host Management',
-    system: 'System Information', history: 'Monitoring History'
+    system: 'System Information', history: 'Monitoring History', docs: 'Documentation'
   };
   document.getElementById('pageTitle').textContent = titles[tab] || 'Dashboard';
 
