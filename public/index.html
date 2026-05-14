@@ -18,16 +18,28 @@
       </div>
       <nav class="sidebar-nav">
         <a href="#" class="nav-item active" data-tab="dashboard">
-          <span class="nav-icon">&#9632;</span> Dashboard
+          <span class="nav-icon">&#9632;</span> <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="sdn">
+          <span class="nav-icon">&#9733;</span> <span>SDN Routing</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="ai">
+          <span class="nav-icon">&#9883;</span> <span>AI Traffic</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="cloud">
+          <span class="nav-icon">&#9729;</span> <span>Hybrid Cloud</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="iot">
+          <span class="nav-icon">&#9881;</span> <span>IoT Network</span>
         </a>
         <a href="#" class="nav-item" data-tab="hosts">
-          <span class="nav-icon">&#9729;</span> Hosts
+          <span class="nav-icon">&#9783;</span> <span>Hosts</span>
         </a>
         <a href="#" class="nav-item" data-tab="system">
-          <span class="nav-icon">&#9881;</span> System Info
+          <span class="nav-icon">&#9850;</span> <span>System Info</span>
         </a>
         <a href="#" class="nav-item" data-tab="history">
-          <span class="nav-icon">&#9776;</span> History
+          <span class="nav-icon">&#9776;</span> <span>History</span>
         </a>
       </nav>
       <div class="sidebar-footer">
@@ -55,9 +67,8 @@
         </div>
       </header>
 
-      <!-- Dashboard Tab -->
+      <!-- ==================== DASHBOARD TAB ==================== -->
       <section class="tab-content active" id="tab-dashboard">
-        <!-- Summary Cards -->
         <div class="summary-cards">
           <div class="card summary-card">
             <div class="card-icon online">&#9679;</div>
@@ -89,29 +100,286 @@
           </div>
         </div>
 
-        <!-- Host Status Grid -->
-        <div class="section-title">
-          <h3>Host Status</h3>
-        </div>
+        <div class="section-title"><h3>Host Status</h3></div>
         <div class="host-grid" id="hostGrid">
           <div class="loading">Loading...</div>
         </div>
 
-        <!-- Latency Chart -->
-        <div class="section-title">
-          <h3>Latency Overview</h3>
-        </div>
+        <div class="section-title"><h3>Latency Overview</h3></div>
         <div class="card chart-card">
           <div class="chart-container" id="latencyChart"></div>
         </div>
       </section>
 
-      <!-- Hosts Tab -->
+      <!-- ==================== SDN ROUTING TAB ==================== -->
+      <section class="tab-content" id="tab-sdn">
+        <div class="summary-cards">
+          <div class="card summary-card">
+            <div class="card-icon online">&#9733;</div>
+            <div class="card-info">
+              <span class="card-value" id="sdnSwitches">0</span>
+              <span class="card-label">Switches</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon latency">&#8644;</div>
+            <div class="card-info">
+              <span class="card-value" id="sdnLinks">0</span>
+              <span class="card-label">Links</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon ports">&#9783;</div>
+            <div class="card-info">
+              <span class="card-value" id="sdnFlows">0</span>
+              <span class="card-label">Active Flows</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon offline">&#9878;</div>
+            <div class="card-info">
+              <span class="card-value" id="sdnAvgUtil">0%</span>
+              <span class="card-label">Avg Utilization</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Switches -->
+        <div class="section-title"><h3>Network Switches</h3></div>
+        <div class="host-grid" id="sdnSwitchGrid"></div>
+
+        <!-- Links -->
+        <div class="section-title"><h3>Network Links</h3></div>
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table" id="sdnLinksTable">
+              <thead>
+                <tr><th>Link</th><th>Source</th><th>Destination</th><th>Bandwidth</th><th>Utilization</th><th>Latency</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Flow Table -->
+        <div class="section-title" style="margin-top:24px;"><h3>Flow Table (Recent)</h3></div>
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table" id="sdnFlowTable">
+              <thead>
+                <tr><th>ID</th><th>Src IP</th><th>Dst IP</th><th>Protocol</th><th>Action</th><th>Packets</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Policies -->
+        <div class="section-title" style="margin-top:24px;"><h3>Routing Policies</h3></div>
+        <div class="card">
+          <div class="host-list" id="sdnPoliciesList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== AI TRAFFIC TAB ==================== -->
+      <section class="tab-content" id="tab-ai">
+        <div class="summary-cards">
+          <div class="card summary-card">
+            <div class="card-icon online">&#9883;</div>
+            <div class="card-info">
+              <span class="card-value" id="aiTrafficRate">0</span>
+              <span class="card-label">Packets/sec</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon latency">&#9889;</div>
+            <div class="card-info">
+              <span class="card-value" id="aiBandwidth">0 Mbps</span>
+              <span class="card-label">Bandwidth</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon offline">&#9888;</div>
+            <div class="card-info">
+              <span class="card-value" id="aiAnomalies">0</span>
+              <span class="card-label">Anomalies</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon ports">&#9878;</div>
+            <div class="card-info">
+              <span class="card-value" id="aiModelAccuracy">0%</span>
+              <span class="card-label">AI Accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Traffic Chart -->
+        <div class="section-title"><h3>Real-time Traffic</h3></div>
+        <div class="card chart-card">
+          <div class="chart-container chart-wide" id="aiTrafficChart"></div>
+        </div>
+
+        <!-- AI Model Info & Predictions -->
+        <div class="grid-2col">
+          <div>
+            <div class="section-title"><h3>AI Model</h3></div>
+            <div class="card">
+              <div class="system-info" id="aiModelInfo"></div>
+            </div>
+          </div>
+          <div>
+            <div class="section-title"><h3>Predictions</h3></div>
+            <div class="card">
+              <div class="host-list" id="aiPredictions"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anomalies -->
+        <div class="section-title" style="margin-top:24px;"><h3>Detected Anomalies</h3></div>
+        <div class="card">
+          <div class="host-list" id="aiAnomaliesList"></div>
+        </div>
+
+        <!-- Protocol Distribution -->
+        <div class="section-title" style="margin-top:24px;"><h3>Protocol Distribution</h3></div>
+        <div class="card chart-card">
+          <div class="protocol-bars" id="aiProtocolDist"></div>
+        </div>
+      </section>
+
+      <!-- ==================== HYBRID CLOUD TAB ==================== -->
+      <section class="tab-content" id="tab-cloud">
+        <div class="summary-cards">
+          <div class="card summary-card">
+            <div class="card-icon online">&#9729;</div>
+            <div class="card-info">
+              <span class="card-value" id="cloudEnvs">0</span>
+              <span class="card-label">Environments</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon latency">&#9850;</div>
+            <div class="card-info">
+              <span class="card-value" id="cloudInstances">0</span>
+              <span class="card-label">Instances</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon ports">&#9881;</div>
+            <div class="card-info">
+              <span class="card-value" id="cloudServices">0</span>
+              <span class="card-label">Services</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon offline">&#36;</div>
+            <div class="card-info">
+              <span class="card-value" id="cloudCost">$0</span>
+              <span class="card-label">Monthly Cost</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Environments -->
+        <div class="section-title"><h3>Cloud Environments</h3></div>
+        <div class="host-grid" id="cloudEnvGrid"></div>
+
+        <!-- Connections -->
+        <div class="section-title"><h3>Inter-Cloud Connections</h3></div>
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table" id="cloudConnTable">
+              <thead>
+                <tr><th>Source</th><th>Destination</th><th>Type</th><th>Status</th><th>Latency</th><th>Packet Loss</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="section-title" style="margin-top:24px;"><h3>Services</h3></div>
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table" id="cloudServicesTable">
+              <thead>
+                <tr><th>Service</th><th>Environment</th><th>Type</th><th>Status</th><th>Replicas</th><th>CPU</th><th>Memory</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== IoT TAB ==================== -->
+      <section class="tab-content" id="tab-iot">
+        <div class="summary-cards">
+          <div class="card summary-card">
+            <div class="card-icon online">&#9881;</div>
+            <div class="card-info">
+              <span class="card-value" id="iotDevices">0</span>
+              <span class="card-label">Devices</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon latency">&#9678;</div>
+            <div class="card-info">
+              <span class="card-value" id="iotGateways">0</span>
+              <span class="card-label">Gateways</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon ports">&#9889;</div>
+            <div class="card-info">
+              <span class="card-value" id="iotMsgRate">0</span>
+              <span class="card-label">Msg/sec</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon offline">&#9888;</div>
+            <div class="card-info">
+              <span class="card-value" id="iotAlerts">0</span>
+              <span class="card-label">Alerts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gateways -->
+        <div class="section-title"><h3>IoT Gateways</h3></div>
+        <div class="host-grid" id="iotGatewayGrid"></div>
+
+        <!-- Devices -->
+        <div class="section-title"><h3>Connected Devices</h3></div>
+        <div class="card">
+          <div class="table-wrapper">
+            <table class="data-table" id="iotDevicesTable">
+              <thead>
+                <tr><th>Name</th><th>Type</th><th>Gateway</th><th>Status</th><th>Value</th><th>Battery</th><th>Signal</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Telemetry -->
+        <div class="section-title" style="margin-top:24px;"><h3>Recent Telemetry</h3></div>
+        <div class="card">
+          <div class="host-list" id="iotTelemetryList"></div>
+        </div>
+
+        <!-- IoT Alerts -->
+        <div class="section-title" style="margin-top:24px;"><h3>IoT Alerts</h3></div>
+        <div class="card">
+          <div class="host-list" id="iotAlertsList"></div>
+        </div>
+      </section>
+
+      <!-- ==================== HOSTS TAB ==================== -->
       <section class="tab-content" id="tab-hosts">
         <div class="card">
-          <div class="card-header">
-            <h3>Manage Monitored Hosts</h3>
-          </div>
+          <div class="card-header"><h3>Manage Monitored Hosts</h3></div>
           <div class="add-host-form">
             <input type="text" id="hostName" placeholder="Name (e.g., My Server)" class="input">
             <input type="text" id="hostAddress" placeholder="Host (e.g., 192.168.1.1)" class="input">
@@ -124,21 +392,17 @@
         </div>
       </section>
 
-      <!-- System Tab -->
+      <!-- ==================== SYSTEM TAB ==================== -->
       <section class="tab-content" id="tab-system">
         <div class="system-grid">
           <div class="card">
-            <div class="card-header">
-              <h3>System Information</h3>
-            </div>
+            <div class="card-header"><h3>System Information</h3></div>
             <div class="system-info" id="systemInfo">
               <div class="loading">Loading...</div>
             </div>
           </div>
           <div class="card">
-            <div class="card-header">
-              <h3>Network Interfaces</h3>
-            </div>
+            <div class="card-header"><h3>Network Interfaces</h3></div>
             <div class="interfaces-list" id="interfacesList">
               <div class="loading">Loading...</div>
             </div>
@@ -146,17 +410,16 @@
         </div>
       </section>
 
-      <!-- History Tab -->
+      <!-- ==================== HISTORY TAB ==================== -->
       <section class="tab-content" id="tab-history">
         <div class="card">
-          <div class="card-header">
-            <h3>Monitoring History</h3>
-          </div>
+          <div class="card-header"><h3>Monitoring History</h3></div>
           <div class="history-list" id="historyList">
             <div class="loading">Loading...</div>
           </div>
         </div>
       </section>
+
     </main>
   </div>
 
