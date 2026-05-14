@@ -1,0 +1,13 @@
+{
+  "name": "network-monitoring-system",
+  "version": "1.0.0",
+  "description": "Sistem Monitoring Jaringan - Real-time network monitoring dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {},
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-icon">&#9678;</span>
+          <h1>NetMonitor</h1>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">&#9632;</span> Dashboard
+        </a>
+        <a href="#" class="nav-item" data-tab="hosts">
+          <span class="nav-icon">&#9729;</span> Hosts
+        </a>
+        <a href="#" class="nav-item" data-tab="system">
+          <span class="nav-icon">&#9881;</span> System Info
+        </a>
+        <a href="#" class="nav-item" data-tab="history">
+          <span class="nav-icon">&#9776;</span> History
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="auto-refresh">
+          <label>
+            <input type="checkbox" id="autoRefresh" checked>
+            Auto Refresh (30s)
+          </label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h2 id="pageTitle">Dashboard</h2>
+          <span class="last-update" id="lastUpdate">Last update: -</span>
+        </div>
+        <div class="header-right">
+          <button class="btn btn-primary" id="refreshBtn" onclick="refreshData()">
+            &#8635; Refresh
+          </button>
+        </div>
+      </header>
+
+      <!-- Dashboard Tab -->
+      <section class="tab-content active" id="tab-dashboard">
+        <!-- Summary Cards -->
+        <div class="summary-cards">
+          <div class="card summary-card">
+            <div class="card-icon online">&#9679;</div>
+            <div class="card-info">
+              <span class="card-value" id="hostsOnline">0</span>
+              <span class="card-label">Online</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon offline">&#9679;</div>
+            <div class="card-info">
+              <span class="card-value" id="hostsOffline">0</span>
+              <span class="card-label">Offline</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon latency">&#8986;</div>
+            <div class="card-info">
+              <span class="card-value" id="avgLatency">0 ms</span>
+              <span class="card-label">Avg Latency</span>
+            </div>
+          </div>
+          <div class="card summary-card">
+            <div class="card-icon ports">&#9906;</div>
+            <div class="card-info">
+              <span class="card-value" id="openPorts">0</span>
+              <span class="card-label">Open Ports</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Host Status Grid -->
+        <div class="section-title">
+          <h3>Host Status</h3>
+        </div>
+        <div class="host-grid" id="hostGrid">
+          <div class="loading">Loading...</div>
+        </div>
+
+        <!-- Latency Chart -->
+        <div class="section-title">
+          <h3>Latency Overview</h3>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-container" id="latencyChart"></div>
+        </div>
+      </section>
+
+      <!-- Hosts Tab -->
+      <section class="tab-content" id="tab-hosts">
+        <div class="card">
+          <div class="card-header">
+            <h3>Manage Monitored Hosts</h3>
+          </div>
+          <div class="add-host-form">
+            <input type="text" id="hostName" placeholder="Name (e.g., My Server)" class="input">
+            <input type="text" id="hostAddress" placeholder="Host (e.g., 192.168.1.1)" class="input">
+            <input type="text" id="hostPorts" placeholder="Ports (e.g., 80,443)" class="input">
+            <button class="btn btn-primary" onclick="addHost()">+ Add Host</button>
+          </div>
+          <div class="host-list" id="hostList">
+            <div class="loading">Loading...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System Tab -->
+      <section class="tab-content" id="tab-system">
+        <div class="system-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>System Information</h3>
+            </div>
+            <div class="system-info" id="systemInfo">
+              <div class="loading">Loading...</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Network Interfaces</h3>
+            </div>
+            <div class="interfaces-list" id="interfacesList">
+              <div class="loading">Loading...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Tab -->
+      <section class="tab-content" id="tab-history">
+        <div class="card">
+          <div class="card-header">
+            <h3>Monitoring History</h3>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="loading">Loading...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
